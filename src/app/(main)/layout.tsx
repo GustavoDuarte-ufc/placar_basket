@@ -9,7 +9,7 @@ export default function MainLayout({
   return (
     <>
       <Navbar />
-      <main className="p-8">
+      <main className="p-3">
         {children}
       </main>
     </>

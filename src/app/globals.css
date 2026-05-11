@@ -1,26 +1,153 @@
-@import "tailwindcss";
+/* Remover Tailwind para forçar CSS Customizado (Wow Effect) */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --neon-blue: #00f3ff;
+  --neon-purple: #bc13fe;
+  --dark-bg-1: #05050a;
+  --dark-bg-2: #0d0d1a;
+  --dark-bg-3: #120822;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8f9fa;
+  --text-secondary: #94a3b8;
+  
+  --font-main: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-size: 95%; /* Diminuir um pouco a fonte global */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(188, 19, 254, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(0, 243, 255, 0.1) 0%, transparent 40%),
+    linear-gradient(135deg, var(--dark-bg-1) 0%, var(--dark-bg-2) 50%, var(--dark-bg-3) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Typography & Neon Text */
+.text-neon-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.text-neon-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Cronômetro Animations */
+.timer-glow {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+  animation: pulse-glow 2s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.8; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+  100% { opacity: 1; text-shadow: 0 0 25px rgba(255,255,255,0.9), 0 0 50px rgba(0, 243, 255, 0.4); }
+}
+
+/* Custom Scrollbar for History */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Bootstrap Overrides para se misturar ao Glassmorphism */
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.table {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.table-light {
+  --bs-table-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-color: var(--text-primary);
+  border-bottom: 2px solid var(--neon-blue);
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+td, th {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  vertical-align: middle;
+}
+
+.form-control {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.form-control:focus {
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 0 0.25rem rgba(0, 243, 255, 0.25);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Utilitário para badge customizado */
+.badge-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
 }
