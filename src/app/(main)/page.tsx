@@ -1,7 +1,16 @@
+import FormCadastro from "@/components/FormCadastro";
+
 export default function Home() {
   return (
-    <div className="bg-red-500 text-white p-10">
-      TESTE
+    <div>
+      <div className="row">
+        <div className="col">
+          <FormCadastro time="casa" />
+        </div>
+        <div className="col">
+          <FormCadastro time="visitante" />
+        </div>
+      </div>
     </div>
   )
 }
